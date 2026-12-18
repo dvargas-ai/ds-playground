@@ -9,8 +9,8 @@
  *
  *  ----------------------------------------------------------
  *  CRUD = las 4 operaciones básicas de casi cualquier API REST.
- *  Es un patrón GENERAL: la mayoría de las APIs (incluida la de
- *  plataformas como Jelou) se construyen sobre estas 4 ideas.
+ *  Es un patrón GENERAL: la mayoría de las APIs se construyen
+ *  sobre estas 4 ideas.
  *
  *    C - Create  -> crear un dato nuevo          (método POST)
  *    R - Read    -> leer / consultar datos       (método GET)
