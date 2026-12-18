@@ -1,40 +1,40 @@
-# JavaScript fundamentals — building a GitHub tool
+# Fundamentos de JavaScript: construyendo una herramienta para GitHub
 
-A learning journal where I document my JavaScript journey from scratch, with the goal of understanding how **"tools" work in AI agents**: small, single-responsibility functions that an agent can call when it needs data.
+Un diario de aprendizaje donde documento mi camino con JavaScript desde cero, con el objetivo de entender cómo funcionan las **"tools" (herramientas) en los agentes de IA**: funciones pequeñas, con una sola responsabilidad, que un agente puede llamar cuando necesita datos.
 
-> A *tool* is, at its core, a function with one clear responsibility (e.g., "fetch data from the internet") that an agent can invoke on demand. This project builds exactly that.
->
-> ## Structure
->
-> ```
-> github-repo-finder/
-> ├── repo-finder/      → THE DELIVERABLE: polished, ready-to-show tool
-> │   ├── github.js         the tool that queries the GitHub API
-> │   ├── index.js          the orchestrator that calls the tool
-> │   ├── package.json      project metadata + Node.js version requirement
-> │   └── README.md
-> │
-> └── practice/         → THE PATH: loose learning scripts, in order
->     ├── hello.js          basic functions
->     ├── user.js           first API call
->     ├── repos.js          lists and error handling
->     ├── repos2.js         functions that collaborate
->     └── README.md
-> ```
->
-> ## Where to start
->
-> - **Want to see the final result?** Go to [`repo-finder/`](./repo-finder) and follow its README.
-> - - **Want to see how I learned step by step?** Go to [`practice/`](./practice).
->  
->   - ## Concepts covered
->  
->   - 1. **Functions**: parameters, `return` vs `console.log`.
->     2. 2. **Async**: `fetch`, `await` and `.json()` to work with data from the internet.
->        3. 3. **Data**: difference between an object and an array, iterating with `for...of`.
->           4. 4. **Robustness**: `try/catch` and `response.ok` so the program doesn't crash on missing users or network failures.
->              5. 5. **Modules**: splitting code into files with `module.exports` / `require` — data fetching in one place, displaying in another.
->                
->                 6. ## Requirements
->                
->                 7. - [Node.js](https://nodejs.org) v18 or higher.
+> Una *tool* es, en esencia, una función con una responsabilidad clara (por ejemplo, "traer datos de internet") que un agente puede invocar cuando la necesita. Este proyecto construye justamente eso.
+
+## Estructura
+
+```
+github-repo-finder/
+├── repo-finder/      → EL ENTREGABLE: la herramienta pulida, lista para mostrar
+│   ├── github.js         la herramienta que consulta la API de GitHub
+│   ├── index.js          el orquestador que llama a la herramienta
+│   ├── package.json      metadatos del proyecto + versión requerida de Node.js
+│   └── README.md
+│
+└── practice/         → EL CAMINO: scripts sueltos de aprendizaje, en orden
+    ├── hello.js          funciones básicas
+    ├── user.js           primera llamada a una API
+    ├── repos.js          listas y manejo de errores
+    ├── repos2.js         funciones que colaboran
+    └── README.md
+```
+
+## Por dónde empezar
+
+- **¿Quieres ver el resultado final?** Entra a [`repo-finder/`](./repo-finder) y sigue su README.
+- **¿Quieres ver cómo aprendí paso a paso?** Entra a [`practice/`](./practice).
+
+## Conceptos que cubre
+
+1. **Funciones:** parámetros, `return` frente a `console.log`.
+2. **Asincronía:** `fetch`, `await` y `.json()` para trabajar con datos de internet.
+3. **Datos:** la diferencia entre un objeto y un arreglo, y cómo recorrerlos con `for...of`.
+4. **Robustez:** `try/catch` y `response.ok` para que el programa no se caiga si un usuario no existe o falla la red.
+5. **Módulos:** separar el código en archivos con `module.exports` / `require`: traer los datos en un lugar y mostrarlos en otro.
+
+## Requisitos
+
+- [Node.js](https://nodejs.org) v18 o superior.

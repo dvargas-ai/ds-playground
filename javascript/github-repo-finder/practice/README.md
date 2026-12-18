@@ -1,44 +1,44 @@
-# Practice — my first steps in JavaScript
+# Práctica: mis primeros pasos en JavaScript
 
-This folder holds the loose scripts I learned with, step by step, until I reached
-the final project ([`../repo-finder`](../repo-finder)). They are not a deliverable:
-they are my "exercise notebook". I keep them here to show the path.
+En esta carpeta están los scripts sueltos con los que aprendí, paso a paso, hasta llegar
+al proyecto final ([`../repo-finder`](../repo-finder)). No son un entregable: son mi
+"cuaderno de ejercicios". Los dejo aquí para mostrar el camino.
 
-The order in which I made them tells a story: from printing a greeting, to reading
-real data from the internet, to handling errors and splitting the code into pieces.
+El orden en que los hice cuenta una historia: desde imprimir un saludo, hasta leer
+datos reales de internet, manejar errores y separar el código en piezas.
 
-## The files, in order
+## Los archivos, en orden
 
-### 1. `hello.js` — the most basic
-A function that receives a name and returns a greeting.
-**Learned:** what a function is, how it receives a parameter, and how `return` /
-`console.log` are different things (one returns, the other prints).
+### 1. `hello.js`: lo más básico
+Una función que recibe un nombre y devuelve un saludo.
+**Aprendí:** qué es una función, cómo recibe un parámetro y por qué `return` y
+`console.log` son cosas distintas (uno devuelve, el otro imprime).
 
-### 2. `user.js` — my first call to the internet
-Queries the GitHub API for **one** user and shows their name, number of
-repos, company and location.
-**Learned:** `fetch` to request data, `await` to wait for the response, and
-`.json()` to turn it into something usable. The response was **an object**, so
-I accessed its fields with a dot (`data.name`).
+### 2. `user.js`: mi primera llamada a internet
+Consulta la API de GitHub para **un** usuario y muestra su nombre, número de
+repos, empresa y ubicación.
+**Aprendí:** `fetch` para pedir datos, `await` para esperar la respuesta y
+`.json()` para convertirla en algo utilizable. La respuesta era **un objeto**, así que
+accedí a sus campos con punto (`data.name`).
 
-### 3. `repos.js` — from an object to a list
-I request a user's repositories. Here the response is no longer an object: it's an
-**array** of objects.
-**Learned:** how to iterate over a list with `for...of`, how to use `.length` to count, and
-I started adding `try/catch` + `response.ok` so that a non-existent user
-returned a clean `404` instead of breaking the program.
+### 3. `repos.js`: de un objeto a una lista
+Pido los repositorios de un usuario. Aquí la respuesta ya no es un objeto: es un
+**arreglo** de objetos.
+**Aprendí:** a recorrer una lista con `for...of`, a usar `.length` para contar, y
+empecé a agregar `try/catch` + `response.ok` para que un usuario inexistente
+devolviera un `404` limpio en vez de romper el programa.
 
-### 4. `repos2.js` — functions that collaborate
-The most advanced version before the deliverable. I split the code into `fetchRepos`
-(fetches) and `displayRepos` (displays), and a `main` that coordinates them over a list
-of several users.
-**Learned:** the key rule of `async` — a function is `async` only if it has to
-**wait for something from outside**. `fetchRepos` waits for the internet → `async`;
-`displayRepos` only uses data it already has → it doesn't need `async`. That idea is the
-foundation of the final project.
+### 4. `repos2.js`: funciones que colaboran
+La versión más avanzada antes del entregable. Separé el código en `fetchRepos`
+(trae los datos) y `displayRepos` (los muestra), con un `main` que las coordina sobre
+una lista de varios usuarios.
+**Aprendí:** la regla clave de `async`: una función es `async` solo si tiene que
+**esperar algo de afuera**. `fetchRepos` espera a internet → `async`;
+`displayRepos` solo usa datos que ya tiene → no necesita `async`. Esa idea es la
+base del proyecto final.
 
-## Note
-These scripts have experiments, long comments and even test users
-invented on purpose (to see how errors are handled). That's normal in
-practice. The clean, presentable version of all this lives in
+## Nota
+Estos scripts tienen experimentos, comentarios largos e incluso usuarios de prueba
+inventados a propósito (para ver cómo se manejan los errores). Eso es normal en la
+práctica. La versión limpia y presentable de todo esto vive en
 [`../repo-finder`](../repo-finder).

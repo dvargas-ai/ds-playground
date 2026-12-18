@@ -1,12 +1,12 @@
-# GitHub repository finder
+# Buscador de repositorios de GitHub
 
-A small Node.js tool that queries the public GitHub API and lists the repositories of one or more users from the terminal.
+Una pequeña herramienta en Node.js que consulta la API pública de GitHub y lista desde la terminal los repositorios de uno o varios usuarios.
 
-It's my first project conceived as a **"tool" for an AI agent**: a piece with a single clear responsibility (fetch data) that could be connected to an agent later on.
+Es mi primer proyecto pensado como una **"tool" para un agente de IA**: una pieza con una sola responsabilidad clara (traer datos) que más adelante se podría conectar a un agente.
 
-## What it does
+## Qué hace
 
-Given a list of GitHub users, it prints their public repositories with name, language, stars, description and URL:
+Dada una lista de usuarios de GitHub, imprime sus repositorios públicos con nombre, lenguaje, estrellas, descripción y URL:
 
 ```
 dvargas-ai has 4 repositories:
@@ -18,39 +18,39 @@ dvargas-ai has 4 repositories:
     https://github.com/dvargas-ai/pitch-coach-prototype
 ```
 
-## How to run it
+## Cómo ejecutarlo
 
-You need [Node.js](https://nodejs.org) version 18 or higher (it ships with `fetch` included).
+Necesitas [Node.js](https://nodejs.org) versión 18 o superior (ya trae `fetch` incluido).
 
 ```bash
 cd repo-finder
 node index.js
-# or with npm:
+# o con npm:
 npm start
 ```
 
-To search for other users, edit the `users` list inside `index.js`.
+Para buscar otros usuarios, edita la lista `users` dentro de `index.js`.
 
-## Technologies
+## Tecnologías
 
 - Node.js (v18+)
-- `fetch` + `async/await` to consume the API
-- CommonJS modules (`module.exports` / `require`)
+- `fetch` + `async/await` para consumir la API
+- Módulos CommonJS (`module.exports` / `require`)
 
-## How it is organized
+## Cómo está organizado
 
-The project separates **fetching the data** from **displaying the data**. That separation is the core idea:
+El proyecto separa **traer los datos** de **mostrar los datos**. Esa separación es la idea central:
 
-| File | Responsibility |
+| Archivo | Responsabilidad |
 |---|---|
-| `github.js` | The tool: hits the GitHub API and returns the repos. It does not print. |
-| `index.js` | The orchestrator: requests the data and passes it to the function that displays it. |
-| `package.json` | Project metadata and minimum required Node.js version. |
+| `github.js` | La herramienta: consulta la API de GitHub y devuelve los repos. No imprime nada. |
+| `index.js` | El orquestador: pide los datos y se los pasa a la función que los muestra. |
+| `package.json` | Metadatos del proyecto y versión mínima de Node.js requerida. |
 
-## What I learned
+## Lo que aprendí
 
-- **`async` / `await`**: a function only needs to be `async` if internally it has to wait for something from outside (like the internet). That's why `fetchRepos` is `async` but `displayRepos` is not: the former waits for the API, the latter only works with data it already has in hand.
-- **Error handling**: with `try/catch` and `response.ok` the program doesn't crash if a user doesn't exist (404) or if the network fails. Instead of blowing up, it returns an empty list and keeps going.
-- **Modules**: `module.exports` in `github.js` and `require("./github.js")` in `index.js` let you split the code across files. The `./` is key: it indicates it's our own file, not an npm package.
-- **Separation of concerns**: having each function do a single thing makes the code easier to read, test and reuse.
-- **Constants**: extracting the API base URL into `BASE_URL` and using template literals `` `${BASE_URL}/${user}/repos` `` instead of concatenating strings.
+- **`async` / `await`:** una función solo necesita ser `async` si por dentro tiene que esperar algo de afuera (como internet). Por eso `fetchRepos` es `async` pero `displayRepos` no: la primera espera a la API y la segunda solo trabaja con datos que ya tiene en mano.
+- **Manejo de errores:** con `try/catch` y `response.ok` el programa no se cae si un usuario no existe (404) o si falla la red. En vez de explotar, devuelve una lista vacía y sigue.
+- **Módulos:** `module.exports` en `github.js` y `require("./github.js")` en `index.js` permiten separar el código en archivos. El `./` es clave: indica que es un archivo propio y no un paquete de npm.
+- **Separación de responsabilidades:** que cada función haga una sola cosa hace que el código sea más fácil de leer, probar y reutilizar.
+- **Constantes:** sacar la URL base de la API a `BASE_URL` y usar plantillas de texto `` `${BASE_URL}/${user}/repos` `` en vez de concatenar cadenas.
